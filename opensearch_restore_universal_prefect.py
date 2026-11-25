@@ -30,7 +30,8 @@ def opensearch_restore_prefect(
     aws_role_prefect_variable,
     opensearch_repo,
     indices,
-    s3_bucket
+    s3_bucket,
+    s3_folder
 ):
     log = get_logger('OpenSearch Restore')
     opensearch_secret = Variable.get(secret_name_prefect_variable)
@@ -45,7 +46,7 @@ def opensearch_restore_prefect(
         'indices': indices,
         'rolearn': role_arn,
         'region': REGION,
-        'basepath': snapshot_name
+        'basepath': os.path.join(s3_folder, snapshot_name)
     }
     opensearch_restore(argList)
 

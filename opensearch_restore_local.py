@@ -101,10 +101,14 @@ def main(config_file):
     if not repo_exists(config):
         print(f"repo {config['repo']} does not exist, registering")
         register_new_repo(config, location)
-    elif not verify_repo(config):
-        print("repository verify failed, re-registering")
-        delete_repo(config)
-        register_new_repo(config, location)
+    else:
+        repo_url = f"{config['oshost']}_snapshot/{config['repo']}"
+        registered = request("GET", repo_url, config, quiet=True).json()[config["repo"]]
+        settings = registered.get("settings", {})
+        if settings.get("location") != location or not verify_repo(config):
+            print("repository location differs or verification failed, re-registering")
+            delete_repo(config)
+            register_new_repo(config, location)
     if not snapshot_exists(config):
         print("available snapshots:")
         list_snapshots(config)

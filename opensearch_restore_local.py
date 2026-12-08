@@ -89,7 +89,10 @@ def restore_snapshot(config):
     }
     print("restoring opensearch snapshot")
     print(url, payload)
-    return request("POST", url, config, json=payload)
+    response = request("POST", url, config, json=payload)
+    if response.json()["snapshot"]["shards"]["failed"]:
+        raise Exception(f"Snapshot restore had failed shards: {response.text}")
+    return response
 
 
 def main(config_file):

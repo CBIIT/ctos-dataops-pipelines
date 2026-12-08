@@ -201,6 +201,8 @@ def main(config_file):
         result = create_snapshot(config)
     if not result.ok:
         raise Exception(f"PUT snapshot failed: {result.text}")
+    if result.json().get("snapshot", {}).get("state") != "SUCCESS":
+        raise Exception(f"Snapshot did not complete successfully: {result.text}")
     print(f"Snapshot {config['snapshot']} created in repo {config['repo']} ({location})")
 
 

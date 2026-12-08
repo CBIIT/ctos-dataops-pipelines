@@ -74,7 +74,7 @@ def delete_indexes(config):
 def restore_snapshot(config):
     if config["indices"]:
         print("setting restore to use listed indices")
-        indices = "-.*," + ",".join(config["indices"])
+        indices = ",".join(config["indices"]) + ",-.*"
     else:
         print("setting restore to use all indices")
         indices = "*,-.*"

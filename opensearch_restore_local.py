@@ -42,6 +42,8 @@ def delete_indexes(config):
     if config["indices"]:
         print("deleting the listed indices")
         targets = config["indices"]
+        if any(target.startswith(".") for target in targets):
+            raise ValueError("Hidden indices cannot be restored; no indices were deleted")
     else:
         print("deleting all non-hidden indices")
         targets = ["*,-.*"]

@@ -129,7 +129,7 @@ def verify_repo(config):
 def delete_repo(config):
     url = f"{config['oshost']}_snapshot/{config['repo']}"
     print(f"deleting repo {config['repo']}")
-    raw_request("DELETE", url, config)
+    request("DELETE", url, config)
 
 
 def register_new_repo(config, location):

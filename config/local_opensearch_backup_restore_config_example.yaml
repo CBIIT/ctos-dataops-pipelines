@@ -1,0 +1,11 @@
+opensearch:
+  host: "http://localhost:9200"  # OpenSearch host URL
+  use_ssl: false  # Whether to use SSL for OpenSearch connections
+  verify_certs: false  # Whether to verify SSL certificates
+  # username: null  # Optional: OpenSearch username (omit for unauthenticated connections)
+  # password: null  # Optional: OpenSearch password (omit for unauthenticated connections)
+  repo: repo_name
+  snapshot_name: snapshot_name
+  indices: []  # list of indices to backup; empty means all non-hidden indices
+    # - index_a
+    # - index_b

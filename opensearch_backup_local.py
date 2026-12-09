@@ -168,7 +168,7 @@ def is_repo_unusable(response):
 def create_snapshot(config):
     if config["indices"]:
         print("setting backup to use listed indices")
-        indices = "-.*," + ",".join(config["indices"])
+        indices = ",".join(config["indices"]) + ",-.*"
     else:
         print("setting backup to use all indices")
         indices = "*,-.*"

@@ -342,3 +342,46 @@ deployments:
       job_variables:
         env:
           PREFECT_LOGGING_EXTRA_LOGGERS: "S3 File Metadata Generator"
+
+  - name: ctdc-ctos-dataops-memgraph-backup
+    version: null
+    tags: []
+    description: null
+    schedule: {}
+    flow_name: null
+    entrypoint:  memgraph_backup_prefect.py:memgraph_backup_prefect
+    parameters:
+      s3_folder: ""
+      s3_bucket: "memgraph-backup"
+      tmp_folder: "/tmp"
+      data_model_version: ""
+      data_model_repo_url: "https://github.com/CBIIT/ctdc-model"
+      memgraph_summary_file_name: memgraph_summary.json
+      memgraph_dump_file_name: memgraph_dump.cypherl
+    work_pool:
+      name: crdc-curation-16gb-mgconsole-prefect-3.4.18-python3.12
+      work_queue_name: default
+      job_variables:
+        env:
+          PREFECT_LOGGING_EXTRA_LOGGERS: "Memgraph Backup, Neo4j Summary Generator, Data Model Archiving"
+
+  - name: ctdc-ctos-dataops-memgraph-restore
+    version: null
+    tags: []
+    description: null
+    schedule: {}
+    flow_name: null
+    entrypoint:  memgraph_restore_prefect.py:memgraph_restore_prefect
+    parameters:
+      s3_folder: ""
+      s3_bucket: "memgraph-backup"
+      tmp_folder: "/tmp"
+      memgraph_validation_summary_file_name: memgraph_summary.json
+      memgraph_restore_summary_file_name: memgraph_restore_summary.json
+      memgraph_dump_file_name: memgraph_dump.cypherl
+    work_pool:
+      name: crdc-curation-16gb-mgconsole-prefect-3.4.18-python3.12
+      work_queue_name: default
+      job_variables:
+        env:
+          PREFECT_LOGGING_EXTRA_LOGGERS: "Memgraph Restore, Neo4j Summary Generator"

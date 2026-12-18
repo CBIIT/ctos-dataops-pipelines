@@ -3,7 +3,6 @@ pyyaml
 prefect
 boto3
 paramiko
-subprocess.run
 requests
 scp
 docker

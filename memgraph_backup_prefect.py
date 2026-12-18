@@ -17,6 +17,8 @@ MEMGRAPH_USER = "memgraph_user"
 MEMGRAPH_PASSWORD = "memgraph_pass"
 SUMMARY_SECRET = "memgraph_summary_secret"
 MEMGRAPH_PORT = "7687"
+# Only the current CTDC model; the repo also keeps old .yml copies under deprecated/
+MODEL_FILE_PATTERNS = ["model-desc/*.yaml"]
 
 if LOG_PREFIX not in os.environ:
     os.environ[LOG_PREFIX] = "Memgraph Backup"
@@ -94,7 +96,13 @@ def memgraph_backup_prefect(
     )
 
     # generate memgraph data model
-    data_model_archiving(data_model_repo_url, data_model_version, s3_bucket, s3_folder)
+    data_model_archiving(
+        data_model_repo_url,
+        data_model_version,
+        s3_bucket,
+        s3_folder,
+        model_file_patterns=MODEL_FILE_PATTERNS,
+    )
 
     # generate memgraph database dump file
     memgraph_export(

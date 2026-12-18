@@ -104,6 +104,7 @@ deployments:
       job_variables:
         env:
           PREFECT_LOGGING_EXTRA_LOGGERS: "Neo4j Dump Generator, S3 Bucket, Bento Config"
+
 # change each under here 
   - name: ctdc-dataops-neo4j-generation-loading
     version: null
@@ -246,6 +247,7 @@ deployments:
       job_variables:
         env:
           PREFECT_LOGGING_EXTRA_LOGGERS: "OpenSearch Restore"
+
   - name: ctdc-ctos-dataops-opensearch-backup-prod
     version: null
     tags: []
@@ -385,3 +387,20 @@ deployments:
       job_variables:
         env:
           PREFECT_LOGGING_EXTRA_LOGGERS: "Memgraph Restore, Neo4j Summary Generator"
+
+  # Loads Dev OpenSearch only; environment, backend_branch, and data_model_version must be entered per run
+  - name: ctdc-ctos-dataops-memgraph-opensearch-loading
+    version: null
+    tags: []
+    description: null
+    schedule: {}
+    flow_name: null
+    entrypoint:  memgraph_opensearch_loader_prefect.py:memgraph_opensearch_loader_prefect
+    parameters:
+      indices_filter: ""
+    work_pool:
+      name: crdc-curation-8gb-prefect-3.2.14-python3.9
+      work_queue_name: default
+      job_variables:
+        env:
+          PREFECT_LOGGING_EXTRA_LOGGERS: "Memgraph OpenSearch Loading, OpenSearch Loader"

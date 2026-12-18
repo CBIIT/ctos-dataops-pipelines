@@ -1,0 +1,50 @@
+Properties:
+  domain: trialcommons.cancer.gov
+  rel_prop_delimiter: "$"
+
+  plurals:
+    specimen: specimens
+    study: studies
+    project: projects
+    program: programs
+    associated_link: associated_links
+    image_collection: image_collections
+    participant: participants
+    demographic: demographics
+    exposure: exposures
+    diagnosis: diagnoses
+    targeted_therapy: targeted_therapies
+    non_targeted_therapy: therapies
+    surgery: surgical_procedures
+    radiotherapy: radiological_procedures
+    subject_status: subject_status
+    data_file: data_files
+    principal_investigator:  principal_investigators
+
+  type_mapping:
+    string: String
+    number: Float
+    integer: Int
+    boolean: Boolean
+    array: Array
+    object: Object
+    datetime: DateTime
+    date: Date
+    TBD: String
+
+  id_fields:
+    specimen: specimen_record_id
+    study: study_short_name
+    associated_link: associated_link_name
+    image_collection: image_collection_record_id
+    participant: participant_id
+    demographic: demographic_record_id
+    exposure: exposure_record_id
+    diagnosis: diagnosis_record_id
+    targeted_therapy: targeted_therapy_record_id
+    non_targeted_therapy: non_targeted_therapy_record_id
+    surgery: surgical_procedure_record_id
+    radiotherapy: radiological_procedure_record_id
+    subject_status: subject_status_id
+    file: data_file_uuid
+    principal_investigator: person_record_id
